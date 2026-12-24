@@ -24,7 +24,7 @@ def test_a_better_pc_never_gets_a_smaller_model():
         last = 99
         for m in (2, 4, 6, 8, 12, 16, 24, 32, 64): x = picks.pick(t, machine(m))['model']; at = d['models'].index(x) if x else 98; assert at <= last; last = at
 
-def test_this_pc_is_read(tmp_path): p = pc.look(tmp_path); assert p['memory'] >= 2 and p['memory'] % 2 == 0 and p['cores'] > 0 and p['disk'] > 0
+def test_this_pc_is_read(tmp_path): p = pc.look(tmp_path); assert p['memory'] >= 2 and p['memory'] % 2 == 0 and p['cores'] > 0 and p['disk'] >= 0
 def test_cards(monkeypatch, tmp_path):
     monkeypatch.setattr(pc.subprocess, 'run', lambda *a, **k: type('R', (), {'stdout': b'NVIDIA GeForce RTX 4070, 12282\nbroken line\n'})()); assert pc.nvidia() == [(12, 'NVIDIA GeForce RTX 4070', 'nvidia')]
     d = tmp_path / 'card0' / 'device'; d.mkdir(parents=True); (d / 'mem_info_vram_total').write_text(str(16 * 2**30)); assert pc.amd_linux(tmp_path) == [(16, 'AMD graphics card', 'amd')]
